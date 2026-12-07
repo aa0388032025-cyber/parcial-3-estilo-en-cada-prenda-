@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODAÉ - Boutique</title>
+    <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+    <header>
+        <h1>MODAÉ</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#carrito">Carrito (<span id="contador">0</span>)</a>
+            <a href="#calificacion">Calificar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="bienvenida" id="inicio">
+            <div class="bienvenida-contenido">
+                <p class="etiqueta">Nueva colección 2026</p>
+                <h2>Tu estilo empieza aquí</h2>
+                <p>Piezas seleccionadas para vestir con seguridad, elegancia y personalidad.</p>
+                <button type="button" onclick="document.getElementById('productos').scrollIntoView({behavior: 'smooth'})">
+                    Explorar colección
+                </button>
+            </div>
+        </section>
+
+        <section class="productos" id="productos">
+            <h2>Nuestra colección</h2>
+            <div class="catalogo">
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85" alt="Vestido rosa">
+                    </div>
+                    <h3>Vestido rosa</h3>
+                    <p>$24.99</p>
+                    <button type="button" onclick="agregar('Vestido rosa', 24.99)">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" alt="Blusa elegante">
+                    </div>
+                    <h3>Blusa elegante</h3>
+                    <p>$18.50</p>
+                    <button type="button" onclick="agregar('Blusa elegante', 18.50)">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85" alt="Bolso moderno">
+                    </div>
+                    <h3>Bolso moderno</h3>
+                    <p>$29.99</p>
+                    <button type="button" onclick="agregar('Bolso moderno', 29.99)">Agregar al carrito</button>
+                </article>
+
+                <article class="producto">
+                    <div class="imagen">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85" alt="Zapatos de tacón">
+                    </div>
+                    <h3>Zapatos de tacón</h3>
+                    <p>$32.00</p>
+                    <button type="button" onclick="agregar('Zapatos de tacón', 32.00)">Agregar al carrito</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="productos" id="carrito">
+            <h2>Tu carrito</h2>
+            <ul id="lista"></ul>
+            <h3>Total: $<span id="total">0.00</span></h3>
+            <button type="button" onclick="comprar()">Comprar por WhatsApp</button>
+            <button type="button" onclick="vaciar()">Vaciar carrito</button>
+        </section>
+
+        <section class="calificacion" id="calificacion">
+            <h2>Califica tu experiencia</h2>
+            <div class="estrellas" aria-label="Calificación">
+                <span role="button" tabindex="0" onclick="calificar(1)">★</span>
+                <span role="button" tabindex="0" onclick="calificar(2)">★</span>
+                <span role="button" tabindex="0" onclick="calificar(3)">★</span>
+                <span role="button" tabindex="0" onclick="calificar(4)">★</span>
+                <span role="button" tabindex="0" onclick="calificar(5)">★</span>
+            </div>
+            <p id="resultado"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>MODAÉ Boutique</p>
+        <p>Tu estilo, tu esencia</p>
+    </footer>
+
+    <script>
+        let carrito = [];
+
+        function agregar(nombre, precio) {
+            carrito.push({ nombre, precio });
+            actualizar();
+            alert("¡Producto agregado al carrito! 💗");
+        }
+
+        function actualizar() {
+            document.getElementById("contador").textContent = carrito.length;
+
+            const lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            let total = 0;
+
+            carrito.forEach(producto => {
+                const elemento = document.createElement("li");
+                elemento.textContent = producto.nombre + " - $" + producto.precio.toFixed(2);
+                lista.appendChild(elemento);
+                total += producto.precio;
+            });
+
+            document.getElementById("total").textContent = total.toFixed(2);
+        }
+
+        function calificar(numero) {
+            const estrellas = document.querySelectorAll(".estrellas span");
+
+            estrellas.forEach((estrella, i) => {
+                estrella.style.color = i < numero ? "#e5a0b5" : "#ccc";
+            });
+
+            document.getElementById("resultado").textContent =
+                "¡Gracias por calificarnos con " + numero + " estrellas! 💗";
+        }
+
+        function comprar() {
+            if (carrito.length === 0) {
+                alert("Primero agrega productos a tu carrito.");
+                return;
+            }
+
+            const telefono = "50300000000";
+            let mensaje = "Hola, quiero realizar este pedido en MODAÉ:\n";
+
+            carrito.forEach(producto => {
+                mensaje += producto.nombre + " - $" + producto.precio.toFixed(2) + "\n";
+            });
+
+            mensaje += "Total: $" +
+                carrito.reduce((suma, producto) => suma + producto.precio, 0).toFixed(2);
+
+            window.open(
+                "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje),
+                "_blank"
+            );
+        }
+
+        function vaciar() {
+            carrito = [];
+            actualizar();
+        }
+    </script>
+</body>
+</html>
